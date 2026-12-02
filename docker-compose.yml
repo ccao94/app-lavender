@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:17
+    container_name: s3c-db
+    environment:
+      # dev only credentials, the same ones are in application.properties
+      POSTGRES_DB: s3c
+      POSTGRES_USER: s3c
+      POSTGRES_PASSWORD: s3c
+    ports:
+      - "5432:5432"
+    volumes:
+      # named volume so the data survives a "docker compose down"
+      - s3c-data:/var/lib/postgresql/data
+    healthcheck:
+      # lets us know when postgres really accepts connections
+      test: ["CMD-SHELL", "pg_isready -U s3c -d s3c"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  s3c-data:
