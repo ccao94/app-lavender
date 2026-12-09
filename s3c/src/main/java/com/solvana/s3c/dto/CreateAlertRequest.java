@@ -1,5 +1,6 @@
-package com.solvana.s3c.alert;
+package com.solvana.s3c.dto;
 
+import com.solvana.s3c.entity.AlertType;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;

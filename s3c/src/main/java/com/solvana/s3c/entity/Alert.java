@@ -1,4 +1,4 @@
-package com.solvana.s3c.alert;
+package com.solvana.s3c.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

@@ -1,4 +1,4 @@
-package com.solvana.s3c.alert;
+package com.solvana.s3c.entity;
 
 // Same values as the AlertType enum of the class diagram
 public enum AlertType {

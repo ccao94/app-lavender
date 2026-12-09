@@ -1,12 +1,17 @@
-package com.solvana.s3c.alert;
+package com.solvana.s3c.service;
 
+import com.solvana.s3c.entity.Alert;
+import com.solvana.s3c.entity.AlertStatus;
+import com.solvana.s3c.entity.AlertType;
+import com.solvana.s3c.exception.ConflictException;
+import com.solvana.s3c.exception.NotFoundException;
+import com.solvana.s3c.repository.AlertRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.util.NoSuchElementException;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -39,7 +44,7 @@ class AlertServiceTest {
         alert.setStatus(AlertStatus.CLOSED);
         when(alertRepository.findById(1L)).thenReturn(Optional.of(alert));
 
-        assertThrows(IllegalStateException.class, () -> alertService.acknowledge(1L));
+        assertThrows(ConflictException.class, () -> alertService.acknowledge(1L));
         // the status must not change when the action is refused
         assertEquals(AlertStatus.CLOSED, alert.getStatus());
     }
@@ -49,7 +54,7 @@ class AlertServiceTest {
         Alert alert = new Alert(AlertType.NEAR_EXPIRY, "test alert");
         when(alertRepository.findById(2L)).thenReturn(Optional.of(alert));
 
-        assertThrows(IllegalStateException.class, () -> alertService.close(2L));
+        assertThrows(ConflictException.class, () -> alertService.close(2L));
         assertEquals(AlertStatus.OPEN, alert.getStatus());
     }
 
@@ -68,6 +73,6 @@ class AlertServiceTest {
     void acknowledge_unknownId_throwsNotFound() {
         when(alertRepository.findById(99L)).thenReturn(Optional.empty());
 
-        assertThrows(NoSuchElementException.class, () -> alertService.acknowledge(99L));
+        assertThrows(NotFoundException.class, () -> alertService.acknowledge(99L));
     }
 }

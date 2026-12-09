@@ -1,11 +1,15 @@
-package com.solvana.s3c.alert;
+package com.solvana.s3c.service;
 
+import com.solvana.s3c.entity.Alert;
+import com.solvana.s3c.entity.AlertStatus;
+import com.solvana.s3c.entity.AlertType;
+import com.solvana.s3c.exception.ConflictException;
+import com.solvana.s3c.exception.NotFoundException;
+import com.solvana.s3c.repository.AlertRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.NoSuchElementException;
-import java.util.Optional;
 
 @Service
 public class AlertService {
@@ -30,8 +34,9 @@ public class AlertService {
         return alertRepository.findAllByOrderByCreatedAtDesc();
     }
 
-    public Optional<Alert> getAlertById(Long id) {
-        return alertRepository.findById(id);
+    public Alert getAlertById(Long id) {
+        return alertRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Alert " + id + " not found"));
     }
 
     // public on purpose: the recall feature and the stock checks will call it too
@@ -41,10 +46,10 @@ public class AlertService {
 
     @Transactional
     public Alert acknowledge(Long id) {
-        Alert alert = findAlertOrThrow(id);
+        Alert alert = getAlertById(id);
         // business rule: only an OPEN alert can be acknowledged
         if (alert.getStatus() != AlertStatus.OPEN) {
-            throw new IllegalStateException(
+            throw new ConflictException(
                     "Only an OPEN alert can be acknowledged, this one is " + alert.getStatus());
         }
         alert.setStatus(AlertStatus.ACKNOWLEDGED);
@@ -55,18 +60,13 @@ public class AlertService {
 
     @Transactional
     public Alert close(Long id) {
-        Alert alert = findAlertOrThrow(id);
+        Alert alert = getAlertById(id);
         // we can't skip a step, the alert must be acknowledged before closing it
         if (alert.getStatus() != AlertStatus.ACKNOWLEDGED) {
-            throw new IllegalStateException(
+            throw new ConflictException(
                     "Only an ACKNOWLEDGED alert can be closed, this one is " + alert.getStatus());
         }
         alert.setStatus(AlertStatus.CLOSED);
         return alert;
-    }
-
-    private Alert findAlertOrThrow(Long id) {
-        return alertRepository.findById(id)
-                .orElseThrow(() -> new NoSuchElementException("Alert " + id + " not found"));
     }
 }
