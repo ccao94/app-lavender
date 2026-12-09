@@ -30,16 +30,8 @@ public class UserService {
     }
 
     @Transactional
-    public void deleteUser(Long id) {
-        if (!userRepository.existsById(id)) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND, "User " + id + " not found");
-        }
-        userRepository.deleteById(id);
-    }
-
-    @Transactional
     public User createUser(User user) {
+        user.setUserId(null);
         return userRepository.save(user);
     }
 

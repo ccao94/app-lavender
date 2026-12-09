@@ -58,6 +58,7 @@ public class User {
 
     //Getters and Setters
     public Long getUserID() { return userID; }
+    public void setUserId(Long userID) { this.userID = userID;}
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
     public String getPasswordHash() { return passwordHash; }
