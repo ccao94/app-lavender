@@ -1,0 +1,41 @@
+# Requests to test the alert endpoints (IntelliJ HTTP client, click the green arrow)
+# Run them in this order: create, list, acknowledge, close, then the error cases
+
+### Create a test alert (201 Created)
+POST http://localhost:8080/api/alerts
+Content-Type: application/json
+
+{
+  "type": "LOW_STOCK",
+  "message": "Test alert: stock below the minimum threshold"
+}
+
+### List all alerts, newest first (200)
+GET http://localhost:8080/api/alerts
+
+### Filter by type and status (200)
+GET http://localhost:8080/api/alerts?type=LOW_STOCK&status=OPEN
+
+### Get one alert (200, or 404 if the id does not exist)
+GET http://localhost:8080/api/alerts/1
+
+### Acknowledge it: OPEN -> ACKNOWLEDGED (200)
+PATCH http://localhost:8080/api/alerts/1/acknowledge
+
+### Close it: ACKNOWLEDGED -> CLOSED (200)
+PATCH http://localhost:8080/api/alerts/1/close
+
+### Error case: acknowledge a closed alert (409 Conflict)
+PATCH http://localhost:8080/api/alerts/1/acknowledge
+
+### Error case: unknown id (404 Not Found)
+PATCH http://localhost:8080/api/alerts/999/acknowledge
+
+### Error case: empty message (400 Bad Request)
+POST http://localhost:8080/api/alerts
+Content-Type: application/json
+
+{
+  "type": "LOW_STOCK",
+  "message": ""
+}
