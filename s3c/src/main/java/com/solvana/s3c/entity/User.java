@@ -1,7 +1,8 @@
-package com.solvana.s3c.model;
+package com.solvana.s3c.entity;
 
 import jakarta.persistence.*;
-import java.time.LocalDateTime;
+
+import java.time.Instant;
 
 @Entity
 @Table(name = "users")
@@ -33,9 +34,9 @@ public class User {
     private Long supplierId;
 
     @Column(nullable = false, updatable = false)
-    private LocalDateTime createdAt;
+    private Instant createdAt;
 
-    private LocalDateTime lastLoginAt;
+    private Instant lastLoginAt;
 
     public User(String email, String passwordHash, String fullName, Role role) {
         this.email = email;
@@ -46,7 +47,7 @@ public class User {
 
     @PrePersist
     void onCreate() {
-        this.createdAt = LocalDateTime.now();
+        this.createdAt = Instant.now();
     }
 
     public boolean isActive() {
@@ -73,8 +74,8 @@ public class User {
     public void setRegionId(Long regionId) { this.regionId = regionId; }
     public Long getSupplierId() { return supplierId; }
     public void setSupplierId(Long supplierId) { this.supplierId = supplierId; }
-    public LocalDateTime getCreatedAt() { return createdAt; }
-    public LocalDateTime getLastLoginAt() { return lastLoginAt; }
-    public void setLastLoginAt(LocalDateTime lastLoginAt) { this.lastLoginAt = lastLoginAt; }
+    public Instant getCreatedAt() { return createdAt; }
+    public Instant getLastLoginAt() { return lastLoginAt; }
+    public void setLastLoginAt(Instant lastLoginAt) { this.lastLoginAt = lastLoginAt; }
 
 }
