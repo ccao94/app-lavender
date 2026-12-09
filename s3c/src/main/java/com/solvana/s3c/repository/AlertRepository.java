@@ -1,5 +1,8 @@
-package com.solvana.s3c.alert;
+package com.solvana.s3c.repository;
 
+import com.solvana.s3c.entity.Alert;
+import com.solvana.s3c.entity.AlertStatus;
+import com.solvana.s3c.entity.AlertType;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
